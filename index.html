@@ -30,7 +30,7 @@ header .hr{display:flex;align-items:center;justify-content:space-between;gap:8px
 header h1{font-size:clamp(24px,6vw,40px)}
 header p{margin:2px 0 0;opacity:.92;font-size:14px}
 header svg{display:block;width:100%;height:clamp(34px,7vw,60px)}
-nav#tabs{position:fixed;inset:auto 0 0 0;z-index:20;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding:4px 2px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgb(0 0 0/.06)}
+nav#tabs{position:fixed;inset:auto 0 0 0;z-index:20;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(7,1fr);padding:4px 2px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgb(0 0 0/.06)}
 nav#tabs button{border:0;background:none;border-radius:12px;display:grid;justify-items:center;gap:2px;padding:6px 0;min-height:56px;font-size:12.5px;color:var(--mute)}
 nav#tabs button svg{width:24px;height:24px}
 nav#tabs button[aria-pressed=true]{color:var(--sand);background:var(--sand2)}
@@ -138,6 +138,17 @@ footer details{max-width:1000px;margin-inline:auto;font-size:14px;color:var(--mu
 footer summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 footer ul{padding-inline-start:18px;columns:2 260px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute)}.stack td:empty{display:none}}
+#pk{border:0;border-radius:16px;background:var(--card);color:var(--ink);width:min(560px,calc(100vw - 20px));max-height:86dvh;padding:14px;margin:auto;overflow:auto}
+#pk::backdrop{background:rgb(0 0 0/.5)}
+#pkL{display:grid;gap:6px;margin-top:10px;max-height:44dvh;overflow:auto}
+#pkL button{border-radius:12px;text-align:start;display:block;width:100%;padding:8px 12px;overflow-wrap:anywhere}
+#pkL small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.er{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 10px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.er>div{min-width:0;overflow-wrap:anywhere}.er .row{gap:6px;margin-top:6px}
+.er input[type=time]{padding:0 8px;font-size:15px}.er input::-webkit-calendar-picker-indicator{display:none}
+.er.off .nm{text-decoration:line-through;color:var(--mute)}
+.lk{min-height:44px;display:flex;align-items:center;font-size:14px;color:var(--mute)}
+.set{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;margin-top:8px}
 small.km{display:block;color:var(--sand);font-weight:600;line-height:1.5}
 #chips [aria-pressed=true] small.km{color:inherit}
 .car{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:14px}
@@ -153,7 +164,7 @@ small.km{display:block;color:var(--sand);font-weight:600;line-height:1.5}
 <header>
  <div class="t">
   <div class="hr"><h1>مسار الشمال 2026</h1><button id="thm" type="button"></button></div>
-  <p>الرياض ← جبة · ٢٢ إلى ٢٦ ديسمبر، أو ٢٥</p>
+  <p id="hdr"></p>
  </div>
  <svg viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true">
   <defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4532c"/><stop offset="1" stop-color="#e88a4f"/></linearGradient></defs>
@@ -262,8 +273,18 @@ small.km{display:block;color:var(--sand);font-weight:600;line-height:1.5}
  <p class="note">العلامات والإضافات محفوظة على جوالك فقط، فكل واحد يعلّم قسمه «الشخصي» من جواله.</p>
 </section>
 
+<section id="plan">
+ <div class="box" id="edTop"></div>
+ <div class="chips" id="edDays" aria-label="اختر اليوم للتعديل"></div>
+ <div id="edBox"></div>
+ <p class="note">كل تعديل ينحفظ على جوالك ويطلع في «اليوم» مباشرة. جوالات الباقين ما تتغير، فأرسل لهم الخطة بزر النسخ.</p>
+</section>
 
 </div></main>
+<dialog id="pk" aria-labelledby="pkT"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h3 id="pkT"></h3><button class="x" id="pkX">إغلاق</button></div>
+ <div class="chips" id="pkC"></div><input id="pkQ" type="search" placeholder="ابحث بالاسم" aria-label="ابحث بالاسم">
+ <div id="pkL"></div>
+ <div class="row" style="margin-top:8px"><input id="pkN" placeholder="أو اكتب مكان من عندك" style="flex:1 1 150px"><button id="pkA">اختره</button></div></dialog>
 <nav id="tabs" aria-label="الأقسام">
  <button data-t="days" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>اليوم</button>
  <button data-t="route" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20c0-4 4-5 6-8s2-6 6-8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="1 4"/><circle cx="6" cy="20" r="2" fill="currentColor"/><circle cx="18" cy="4" r="2.5" fill="currentColor"/></svg>المسار</button>
@@ -271,6 +292,7 @@ small.km{display:block;color:var(--sand);font-weight:600;line-height:1.5}
  <button data-t="food" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 0-3 3-3 6s1 4 3 4v8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>الدليل</button>
  <button data-t="kitty" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M3 10h18M16 15h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>القطة</button>
  <button data-t="list" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>الأغراض</button>
+ <button data-t="plan" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z M14.5 6.5l3 3" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>خطتي</button>
 </nav>
 
 
@@ -380,8 +402,7 @@ car:[['طريق اليوم','مناسب','كله مسفلت.']],it:[
 ['قبل الطلعة','خيام المبيت وأكياس النوم في السيارة','','ومعها رقم سكن في شقراء كخطة بديلة، لأنكم توصلون بالليل.',[],'فنادق شقراء'],
 ['٣:٣٠م','الانطلاق من الرياض','','عبّوا البنزين. الغروب نحو ٥:١٤م، فآخر الطريق ليل: انتبهوا للإبل.',[],''],
 ['٦:٠٠م','الوصول إلى شقراء واختيار مكان المبيت','','القصب على الطريق، لكن بتمرونها بعد الغروب فما تستاهل وقفة اليوم.',[],'',186],
-['٧:٣٠م','العشاء في شقراء: ذوق الديرة أو الاقتصاد البخاري','','كلاهما مذكور في مراجعات الناس كأفضل مطاعم شقراء (بلا تقييم قوقل موثق).',[['أكل',1]],'مطعم ذوق الديرة شقراء'],
-['١٠:٠٠م','نوم بدري','','بكرة هادي: ٢٤٢ كم فقط لمن يرجع السبت.',[],'']],
+['٧:٣٠م','العشاء في شقراء: ذوق الديرة أو الاقتصاد البخاري','','كلاهما مذكور في مراجعات الناس كأفضل مطاعم شقراء (بلا تقييم قوقل موثق).',[['أكل',1]],'مطعم ذوق الديرة شقراء']],
 ex:[],
 sl:[[CH,'نزل بيت السليمي التراثي، شقراء','السعر بعد التاريخ','تقييم ٩٫٩ في مواقع تنقل من Booking، بجانب السوق المرمّم والبلدة القديمة. من الداخل جديد.','بيت السليمي التراثي شقراء',1],[APT,'شقق مخدومة في شقراء','من نحو ٢٠٠ ريال','Booking: الشقق تبدأ من نحو ٥٢ دولاراً (لقطة قديمة).','فنادق شقراء',0],[CAMP,'خيمة مبيت عند أطراف روضة منيصف','مجاناً','٦ إلى ٧ كم من شقراء، والخدمات قريبة. السيارة تبقى على الأطراف الصلبة (دليل إيزي كرفان). الصغرى نحو ٧ درجات. توصلون بالظلام، فإذا ما ارتحتوا للمكان خذوا غرفة.','روضة منيصف شقراء',0]]};
 // return Friday (4 days): longer drives
@@ -395,8 +416,8 @@ car:[['أشيقر والغاط وبريدة','مناسب','بلدات على ط�
 ['٢:١٥م','الغداء في بريدة: ميت موت (Meat Moot)','لحوم ومشويات','٤٫٨ من ٥ في قوقل (٥٠٧٥ مراجعة، حسب Restaurant Guru).',[['أكل',1],['تقييم قوقل']],'Meat Moot بريدة',114],
 ['٣:٤٥م','عيون الجواء: صخرة عنترة','نصف ساعة','وصلوها قبل الغروب (نحو ٥:١٧م).',[['سبق']],'صخرة عنترة عيون الجواء',38],
 ['٤:٣٠م','الطريق إلى حائل','ساعتان و١٠ دقائق','نصفه ليل، فبدّلوا السواقة.',[],''],
-['٦:٤٥م','الوصول إلى حائل وتسليم السكن','','',[],'',248],
-['٨:٠٠م','العشاء: حاشي باشا','حاشي ومضغوط','يتكرر في قوائم أفضل مطاعم حائل.',[['أكل',1]],'حاشي باشا حائل']],
+['٧:١٥م','الوصول إلى حائل وتسليم السكن','','',[],'',248],
+['٨:٣٠م','العشاء: حاشي باشا','حاشي ومضغوط','يتكرر في قوائم أفضل مطاعم حائل.',[['أكل',1]],'حاشي باشا حائل']],
 ex:[['بيت الحرفيين وجادة عسيب، بريدة','إذا تركتوا الغاط يصير عندكم وقت لها.',[['إكس: وين نروح بالقصيم']],'بيت الحرفيين بريدة'],['الرومانسية، بريدة','٤٫٢ من ١٩٥١٨ مراجعة في قوقل: بديل للغداء.',[['أكل',1],['تقييم قوقل']],'الرومانسية بريدة']],
 sl:[[APT,'شقة مخدومة في حائل','نحو ٢٠٠–٢٨٠ ريال','سرير ودش بعد يوم طويل. Booking: المشعان ٨٫٨ وركن الروشن ٨٫٧ (نحو ٥٣ دولاراً)، والمها إن ٨٫٦.','فندق المشعان حائل',1],[CH,'شاليه في عقدة','نحو ٣٠٠–٨٠٠ ريال','جاذر إن: شاليه داخل جبال عقدة، وقولد عقدة، وفيلا ألور. السعر يظهر بعد التاريخ.','شاليهات عقدة حائل',0],[CAMP,'خيمة مبيت في مشار','مجاناً','الصغرى نحو ٦ درجات. توصلون بالليل والطرق الترابية هناك تتشعب، فما أنصح به الليلة.','منتزه مشار حائل',0]]},
 {h:'الخميس ٢٤ ديسمبر',c:'الخميس',dr:'٥ ساعات ونصف',ttf:['jub','hai','brd'],ttc:['brd'],w:'حائل ← جبة ← حائل ← بريدة',wx:W('جبة، والليل في بريدة','٨٫٢','٢١٫٧','٧','الشمال الشرقي'),
@@ -458,19 +479,84 @@ car:[['طريق اليوم','مناسب','كله مسفلت.']],it:[
 ['١:٠٠ظ','الصلاة والغداء في عنيزة','','اختاروا من مطاعم عنيزة في قسم «الدليل».',[['أكل',1]],'مطاعم عنيزة'],
 ['٦:٠٠م','الوصول إلى الرياض تقريباً','الانطلاق ٢:٠٠م','وقفة قهوة وصلاة في النص.',[],'',343]],ex:[],sl:[[APT,'البيت','—','','']]}
 ];
+// variants when Hail is the last stop (no Jubbah)
+const HB=[
+{h:'الخميس ٢٤ ديسمبر',c:'الخميس',dr:'٣ ساعات ونصف',ttf:['hai','aqd'],ttc:['hai','aqd'],w:'بريدة ← حائل ← مشار',wx:W('حائل','٨٫٤','٢٣٫١','١٠','الجنوب'),
+car:[['بريدة إلى حائل','مناسب','كله مسفلت.'],['وادي مشار','بحذر','مسفلت من المدينة ثم طرق ترابية قصيرة. خلّوا السيارة على الأرض الصلبة عند المدخل.']],it:[
+['٧:٣٠ص','الفطور والانطلاق من بريدة ٨:٠٠ص','','وقفة قهوة في نص الطريق.',[['أكل',1]],''],
+['١١:١٥ص','حائل: مشتريات الكشتة وبنزين','','لحم وماء وثلج وفطور بكرة.',[['أكل',1]],'',281],
+['١٢:٠٠ظ','الغداء بدري: حاشي باشا','حاشي ومضغوط','يتكرر في قوائم أفضل مطاعم حائل.',[['أكل',1]],'حاشي باشا حائل'],
+['١:٣٠ظ','قصر القشلة وسوق برزان','','وسط البلد.',[['دليل سياحي']],'قصر القشلة حائل'],
+['٢:٤٥م','قلعة عارف','','أشهر مطل على المدينة.',[['دليل سياحي']],'قلعة عارف حائل'],
+['٤:٠٠م','وادي مشار: مكان الخيام وشاهي العصر','','عند المدخل على أرض صلبة، بعيد عن بطن الشعيب. وصولكم بالنهار أهم شيء، لأن الطرق الترابية تتشعب.',[['إكس']],'منتزه مشار حائل',15],
+['٥:١٥م','غروب بين جبال أجا','الغروب نحو ٥:٢٤م','',[],''],
+['٧:٠٠م','العشاء: شواء الكشتة','','على منقل مرفوع أو موقد غاز، وبلا حطب أو فحم محلي.',[['أكل',1]],'']],
+ex:[['جبة رايح راجع','نحو ٢٥٠ كم من حائل: نقوش تراث عالمي ونفود أحمر، لو لكم خاطر.',[['اليونسكو']],'جبل أم سنمان جبة']],
+sl:[[CAMP,'خيام مبيت في مشار','مجاناً','١٥ كم من حائل والصغرى نحو ٨ درجات. متنزه وطني: خذوا تصريح نباتي المجاني أو اسألوا ١٩٩٦٥.','منتزه مشار حائل',1],[APT,'شقة في حائل','نحو ٢٠٠–٢٨٠ ريال','Booking: المشعان ٨٫٨ وركن الروشن ٨٫٧، والمها إن ٨٫٦.','فندق المشعان حائل',0],[CH,'شاليه في عقدة','نحو ٣٠٠–٨٠٠ ريال','ليلة نهاية أسبوع، فاحجزوا بدري.','شاليهات عقدة حائل',0]]},
+{h:'الجمعة ٢٥ ديسمبر',c:'الجمعة',dr:'٣ ساعات ونصف',ttf:['aqd','hai','jwa','brd'],ttc:['brd'],w:'مشار ← عقدة ← حائل ← عيون الجواء ← بريدة',wx:W('حائل، والليل في بريدة','٨٫٩','٢٢٫٧','١٠','الجنوب'),
+car:[['الطرق بين المدن','مناسب','كلها مسفلتة.'],['صخرة عنترة','بحذر','لم أجد وصفاً موثقاً لآخر الطريق. إذا انتهى الإسفلت على رمل ناعم، وقّفوا وكمّلوا مشي.']],it:[
+['٨:٠٠ص','الفطور وجمع الخيام','','بلا استعجال، ولا تتركون وراكم شيء.',[['أكل',1]],''],
+['٩:٤٥ص','قرية عقدة','بين جبال أجا','نخيل وعيون وسدود.',[['صحيفة المدينة'],['تيك توك']],'قرية عقدة حائل'],
+['١١:٣٠ص','صلاة الجمعة في حائل','لا تفوتكم','',[],'',15],
+['١٢:٤٥ظ','الغداء: نكهة ديرتنا','رز العنبر الحائلي مع القرصان','',[['أكل',1]],'نكهة ديرتنا حائل'],
+['٤:٤٠م','عيون الجواء: صخرة عنترة وقت الغروب','الانطلاق من حائل ١:٤٥ظ','الغروب نحو ٥:١٩م.',[['مسار الشمال (رسمي)']],'صخرة عنترة عيون الجواء',248],
+['٦:١٥م','الوصول إلى بريدة والمبيت','','',[],'',39],
+['٨:٠٠م','العشاء: الناضج','','٤٫٢ من ٦٤٠٨ مراجعات في قوقل (Restaurant Guru).',[['أكل',1],['تقييم قوقل']],'Al Nadeg بريدة']],ex:[],
+sl:[[APT,'إيلاف للشقق المخدومة، بريدة','من نحو ٢٠٠ ريال','Booking: ٨٫٩ من ١٠، ومن نحو ٥٣ دولاراً (لقطة، والسعر يتغير).','إيلاف للشقق المخدومة بريدة',1],[APT,'زهرة بريدة، شقق مفروشة','السعر بعد التاريخ','Booking: ٨٫١ من ١٠ من ١١١ تقييماً.','زهرة بريدة شقق مفروشة',0],[APT,'موفنبيك أو راديسون بلو بريدة','أغلى','من فنادق صفحة بريدة الرسمية. راديسون بلو ٨٫٤ في أجودا بمتوسط نحو ٧٠٠ ريال.','فندق موفنبيك القصيم',0]]}
+];
+const HA={h:'الخميس ٢٤ ديسمبر',c:'الخميس',dr:'٣ ساعات ونصف',ttf:['aqd','hai','brd'],ttc:['brd'],w:'حائل ← عقدة ← حائل ← بريدة',wx:W('حائل، والليل في بريدة','٨٫٢','٢٣٫١','١٠','الجنوب'),
+car:[['طرق اليوم','مناسب','حائل وبريدة كله مسفلت، وعقدة قريبة من حائل.']],it:[
+['٨:٣٠ص','الفطور وتسليم السكن في حائل','','',[['أكل',1]],''],
+['٩:٣٠ص','قرية عقدة','بين جبال أجا','نخيل وعيون وسدود.',[['صحيفة المدينة'],['تيك توك']],'قرية عقدة حائل',15],
+['١١:٣٠ص','حائل: قصر القشلة وسوق برزان وقلعة عارف','','',[['دليل سياحي']],'قصر القشلة حائل',15],
+['١:٣٠ظ','الغداء: نكهة ديرتنا','رز العنبر الحائلي مع القرصان','',[['أكل',1]],'نكهة ديرتنا حائل'],
+['٦:٠٠م','الوصول إلى بريدة والمبيت','الانطلاق من حائل ٢:٤٥م','',[],'',281],
+['٨:٠٠م','العشاء: ميت موت (Meat Moot)','لحوم ومشويات','٤٫٨ من ٥ في قوقل (٥٠٧٥ مراجعة، حسب Restaurant Guru).',[['أكل',1],['تقييم قوقل']],'Meat Moot بريدة']],ex:[],
+sl:[[APT,'إيلاف للشقق المخدومة، بريدة','من نحو ٢٠٠ ريال','Booking: ٨٫٩ من ١٠، ومن نحو ٥٣ دولاراً (لقطة، والسعر يتغير).','إيلاف للشقق المخدومة بريدة',1],[APT,'زهرة بريدة، شقق مفروشة','السعر بعد التاريخ','Booking: ٨٫١ من ١٠ من ١١١ تقييماً.','زهرة بريدة شقق مفروشة',0],[APT,'موفنبيك أو راديسون بلو بريدة','أغلى','من فنادق صفحة بريدة الرسمية. راديسون بلو ٨٫٤ في أجودا بمتوسط نحو ٧٠٠ ريال.','فندق موفنبيك القصيم',0]]};
+[['t',[T0]],['a',A.slice(1)],['b',B.slice(1)],['hb',HB],['ha',[HA]]].forEach(([p,L])=>L.forEach((d,i)=>{d.id=p+i}));
+// ---- «خطتي»: every change is kept here, on this phone ----
+const ED=LS.get('hail-ed',{});let END=LS.get('hail-end','jub');
+const eg=id=>ED[id]||{sh:0,it:{},add:[]},ew=id=>ED[id]||(ED[id]={sh:0,it:{},add:[]}),edSave=()=>LS.set('hail-ed',ED);
+const TR=/([٠-٩]{1,2}):([٠-٩]{2})(ص|ظ|م)/;
+const an=t=>+t.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c));
+const t2m=t=>{const m=TR.exec(t);return m?(an(m[1])%12+(m[3]==='ص'?0:12))*60+an(m[2]):null};
+const dg=(n,w=1)=>String(n).padStart(w,'0').replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]);
+const m2t=v=>{v=Math.max(0,Math.min(1439,v));const h=Math.floor(v/60);return dg(h%12||12)+':'+dg(v%60,2)+(h<12?'ص':h<14?'ظ':'م')};
+const m2i=v=>String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0'),i2m=v=>{const m=/^(\d+):(\d+)/.exec(v);return m?m[1]*60+ +m[2]:null};
+const isFix=n=>/^صلاة الجمعة|^غروب/.test(n),mealOf=n=>{const m=/الفطور|فطور|الغداء|العشاء/.exec(n);return m?m[0]:''};
+// default bedtime, pushed an hour past the last thing planned; a chosen time always wins
+const bedOf=d=>{if(d.sl.length<2)return null;const b=eg(d.id).bed;if(b!=null)return b;const r=rawDays().find(x=>x.id===d.id);return Math.max(d.id==='t0'?1320:1380,Math.max(...eff(r).it.map(x=>x.min??0))+60)%1440};
+// the day as edited: moved times, chosen meals, hidden and added stops
+const eff=d=>{const e=eg(d.id);let carry=0;const R=[];
+d.it.forEach((x,k)=>{const o=e.it[k]||{},base=t2m(x[0]),fx=isFix(x[1]);
+if(o.off){carry+=x[6]||0;return}
+const y=x.slice();y.k=k;y.fix=fx;y.base=base;y.meal=mealOf(x[1]);y.min=base==null?null:o.t??(fx?base:Math.max(0,Math.min(1439,base+e.sh)));
+if(y.min!=null&&y.min!==base){y[0]=m2t(y.min);const sh=u=>/الانطلاق/.test(u)?u.replace(TR,z=>m2t(t2m(z)+y.min-base)):u;y[1]=sh(y[1]);y[2]=sh(y[2])}
+if(o.p){const pure=/^(الغداء|العشاء)/.test(x[1]);y[1]=pure?y.meal+': '+o.p.n:y[1]+' ('+o.p.n+')';if(pure)y[2]='';y[3]=o.p.d||'';y[4]=[['أكل',1]].concat(o.p.s?[[o.p.s]]:[]);y[5]=o.p.q}
+if(carry){y[6]=(y[6]||0)+carry;carry=0}
+R.push(y)});
+e.add.forEach((a,j)=>{const y=[m2t(a.t),a.n,'',a.d||'',a.s?[[a.s]]:[],a.q||''];y.min=a.t;y.add=j;y.base=a.t;R.push(y)});
+R.sort((a,b)=>(a.min??-1)-(b.min??-1));return {...d,it:R}};
+const lateNote=d=>{const W=[],T=d.it.filter(x=>x.min!=null);
+T.forEach((x,i)=>{const pv=T[i-1];if(x[6]&&pv){const need=Math.round(x[6]*.58);if(x.min-pv.min<need)W.push(`«${x[1]}»: من اللي قبلها ${ar(x[6])} كم، وتحتاج نحو ${ar(Math.floor(need/60))} س و${ar(need%60)} د. أخّر الوقت.`)}
+if(/مركز زوار جبة/.test(x[1])&&x.min>=975)W.push('مركز زوار جبة يقفل ٥م، والزيارة تحتاج ساعة تقريباً.');
+if(/مكان الخيام/.test(x[1])&&x.min>1020)W.push(`«${x[1]}»: ما يبقى ضوء كافي قبل الغروب. قدّموا الوقت أو خذوا سكن.`);
+if(x[6]&&x.min>1290)W.push(`«${x[1]}»: وصول متأخر بالليل، فتأكدوا من السكن وبدّلوا السواقة.`)});const b=eg(d.id).bed,l=T[T.length-1];if(b!=null&&b>=720&&l&&b<l.min)W.push(`وقت النوم قبل «${l[1]}».`);
+return W};
 const isOff=t=>/مسار الشمال|روح السعودية/.test(t);
 const tagL=t=>t.replace(' (رسمي)','');
 const tags=g=>g.length?`<div class="tags">${g.map(x=>`<span class="tag${isOff(x[0])?' off':x[1]?' f':''}" ${isOff(x[0])?'title="مذكور في روح السعودية"':''}>${esc(tagL(x[0]))}</span>`).join('')}</div>`:'';
-const mp=q=>q?`<a class="map" href="${M(q)}" target="_blank" rel="noopener">افتح في الخرائط</a>`:'';
+const mp=q=>q?`<a class="map" href="${/^https:/.test(q)?esc(q):M(q)}" target="_blank" rel="noopener">افتح في الخرائط</a>`:'';
 let plan=LS.get('hail-plan2','B');
-const days=()=>plan==='A'?A:B;
-const slPick=LS.get('hail-sl4',{});
+const rawDays=()=>END==='hai'?(plan==='A'?[T0,A[1],HA,A[3]]:[T0,B[1],HB[0],HB[1],B[4]]):plan==='A'?A:B;
+const days=()=>rawDays().map(eff);
+const slPick=LS.get('hail-sl5',{});
 const CN={shq:'شقراء',ush:'أشيقر',zlf:'الزلفي',ght:'الغاط',hai:'حائل',aqd:'عقدة',brd:'بريدة',unz:'عنيزة'};
 const ttStay=d=>(d.ttc||[]).flatMap(c=>(TT[c]||[]).filter(x=>x[1]==='S'||x[1]==='K').map(x=>[c,...x])).sort((a,b)=>b[4].length-a[4].length||Math.max(...b[4].map(v=>v[4]))-Math.max(...a[4].map(v=>v[4]))||a[1].localeCompare(b[1]));
-const sleep=(d,i)=>{if(d.sl.length<2)return `<div class="sl"><h3>المبيت: البيت</h3></div>`;const T=ttStay(d),n=d.sl.length,cur=slPick[plan+i]??d.sl.findIndex(x=>x[5]);
+const sleep=(d,i)=>{if(d.sl.length<2)return `<div class="sl"><h3>المبيت: البيت</h3></div>`;const T=ttStay(d),n=d.sl.length,cx=eg(d.id).slx,cur=cx?-1:slPick[d.id]??d.sl.findIndex(x=>x[5]);
 const opt=(o,j)=>`<div class="opt" role="button" tabindex="0" data-d="${i}" data-j="${j}" aria-pressed="${cur===j}"><div><span class="k">${esc(o[0])}</span>${o[5]?'<span class="rec">أنصح به</span>':''}<div class="nm">${esc(o[1])}</div><div class="ds">${esc(o[3])}</div>${mp(o[4])}</div><div class="p">${esc(o[2])}</div></div>`;
 const tto=(x,k)=>{const j=n+k,last=Math.max(...x[4].map(v=>v[4]));return `<div class="opt" role="button" tabindex="0" data-d="${i}" data-j="${j}" aria-pressed="${cur===j}"><div><span class="k">${x[2]==='K'?'مخيم':'سكن'} · ${esc(CN[x[0]]||'')}</span><div class="nm">${esc(x[1])}</div><div class="ds">${x[3]?esc(x[3])+' · ':''}ذُكر في ${x[4].length===1?'فيديو واحد':x[4].length===2?'فيديوين':ar(x[4].length)+' فيديوهات'} · آخرها ${tdate(last)}</div><div class="row" style="gap:6px;margin-top:6px">${x[4].map(v=>`<a class="map" style="margin:0" href="https://www.tiktok.com/@${encodeURIComponent(v[1])}/video/${esc(v[0])}" target="_blank" rel="noopener">▶ ${esc(v[2]||v[1])}</a>`).join('')}${mp(x[1]+' '+(CN[x[0]]||''))}</div></div><div class="p" style="font-size:13px">السعر من الحساب</div></div>`};
-return `<div class="sl"><h3>المبيت الليلة: اختاروا</h3><details style="margin:4px 0 8px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600">خيمة المبيت: وش المسموح؟</summary><ul class="tips"><li><b>مسموحة بلا تصريح تخييم إلى ٢٤ ساعة في المكان الواحد</b> في أراضي الغطاء النباتي. القواعد الرسمية تعدّها «تنزهاً يومياً»، والتخييم عندها هو اللي بأطناب وأوتاد وأعمدة.</li><li><b>المحميات لها نظامها:</b> محمية الإمام تركي أعلنت في نوفمبر ٢٠٢٥ السماح بخيام المبيت الشخصية غرب طريق حائل – رفحاء الجديد. جبة غرب هذا الطريق، لكن لم أجد خريطة تؤكد موقعها من المحمية: ٩٢٠٠٢٢٠٧٧.</li><li><b>المتنزهات الوطنية مثل مشار:</b> دليل إيزي كرفان يقول المبيت فيها يحتاج تصريحاً. الأضمن تصريح منصة نباتي: فوري ومجاني من يوم إلى ١٠ أيام، أو اسألوا ١٩٩٦٥.</li><li><b>النار:</b> على منقل أو موقد فقط، وبلا حطب أو فحم محلي.</li><li><b>لا دفاية ولا جمر داخل الخيمة</b>: خطر اختناق.</li></ul>${lnk('https://ajel.sa/local/bbb5qcdvkc','نص القواعد')} ${lnk('https://nabati.ncvc.gov.sa','منصة نباتي')}</details>${d.sl.map(opt).join('')}${T.length?`<details style="margin-top:10px"${cur>=n?' open':''}><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600">من تيك توك: ${T.length===1?'مكان واحد':T.length===2?'مكانين':ar(T.length)+(T.length>10?' مكاناً':' أماكن')} للسكن والتخييم في ${esc((d.ttc||[]).map(c=>CN[c]).join(' و'))}</summary><p class="note" style="margin:4px 0">مرتّبة بعدد الفيديوهات. فيديوهات ناس ومعلنين وكثير منها إعلان، فتأكد من الحساب قبل تحجز.</p>${T.map(tto).join('')}</details>`:''}</div>`};
+return `<div class="sl"><h3>المبيت الليلة: اختاروا</h3><details style="margin:4px 0 8px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600">خيمة المبيت: وش المسموح؟</summary><ul class="tips"><li><b>مسموحة بلا تصريح تخييم إلى ٢٤ ساعة في المكان الواحد</b> في أراضي الغطاء النباتي. القواعد الرسمية تعدّها «تنزهاً يومياً»، والتخييم عندها هو اللي بأطناب وأوتاد وأعمدة.</li><li><b>المحميات لها نظامها:</b> محمية الإمام تركي أعلنت في نوفمبر ٢٠٢٥ السماح بخيام المبيت الشخصية غرب طريق حائل – رفحاء الجديد. جبة غرب هذا الطريق، لكن لم أجد خريطة تؤكد موقعها من المحمية: ٩٢٠٠٢٢٠٧٧.</li><li><b>المتنزهات الوطنية مثل مشار:</b> دليل إيزي كرفان يقول المبيت فيها يحتاج تصريحاً. الأضمن تصريح منصة نباتي: فوري ومجاني من يوم إلى ١٠ أيام، أو اسألوا ١٩٩٦٥.</li><li><b>النار:</b> على منقل أو موقد فقط، وبلا حطب أو فحم محلي.</li><li><b>لا دفاية ولا جمر داخل الخيمة</b>: خطر اختناق.</li></ul>${lnk('https://ajel.sa/local/bbb5qcdvkc','نص القواعد')} ${lnk('https://nabati.ncvc.gov.sa','منصة نباتي')}</details>${cx?`<div class="opt" aria-pressed="true"><div><span class="k">من اختياركم</span><div class="nm">${esc(cx.n)}</div>${cx.d?`<div class="ds">${esc(cx.d)}</div>`:''}${mp(cx.q)}</div><div class="p"></div></div>`:''}${d.sl.map(opt).join('')}${T.length?`<details style="margin-top:10px"${cur>=n?' open':''}><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600">من تيك توك: ${T.length===1?'مكان واحد':T.length===2?'مكانين':ar(T.length)+(T.length>10?' مكاناً':' أماكن')} للسكن والتخييم في ${esc((d.ttc||[]).map(c=>CN[c]).join(' و'))}</summary><p class="note" style="margin:4px 0">مرتّبة بعدد الفيديوهات. فيديوهات ناس ومعلنين وكثير منها إعلان، فتأكد من الحساب قبل تحجز.</p>${T.map(tto).join('')}</details>`:''}</div>`};
 const num=t=>parseFloat(String(t).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace('٫','.'));
 const wear=d=>{const m=d.wx[1][1].split(' إلى '),mn=num(m[0]),mx=num(m[1]),w=num(d.wx[2][1]);
 const fl=Math.round(13.12+0.6215*mn-11.37*Math.pow(w,.16)+0.3965*mn*Math.pow(w,.16));
@@ -493,12 +579,14 @@ return `<h3 style="font-size:16px;margin:10px 0 0">${esc(TCN[c])} <small class="
 return `<details class="more"><summary>مطاعم وكوفيهات من تيك توك (${ar(n)})</summary><p class="note" style="margin:0">مدن اليوم، مرتّبة بعدد الفيديوهات. كثير منها إعلانات، فتأكد قبل تروح.</p>${body}</details>`};
 const CARC={'مناسب':'ok','بحذر':'warnc','لا تدخلونه':'bad'};
 const carBox=d=>`<div class="car"><b>🚙 السيارة (SUV) اليوم</b>${d.car.map(([n,v,t])=>`<div class="cr"><span class="vd ${CARC[v]}">${esc(v)}</span><div><b>${esc(n)}</b><div class="ds">${esc(t)}</div></div></div>`).join('')}</div>`;
+const sleepH=i=>{const L=days(),n=L[i+1];if(!n)return '';const b=bedOf(L[i]),f=n.it.find(x=>x.min!=null);if(b==null||!f)return '';const v=f.min+1440-(b<720?b+1440:b);return v>0&&v<960?`${ar(Math.round(v/30)/2)} ساعات إلى بداية بكرة`:''};
 const kms=d=>d.it.reduce((t,x)=>t+(x[6]||0),0);
-const day=(d,i)=>{const its=d.ret&&retM()==='one'?d.ret:d.it;return `<article class="day"><h2>${esc(d.h)}</h2><div class="where">${esc(d.w)}</div>
+const day=(d,i)=>{const its=d.ret&&retM()==='one'?d.ret:d.it;return `<article class="day"><h2>${esc(d.h)}<button class="x" data-ed="${i}" style="float:left">✎ عدّل</button></h2><div class="where">${esc(d.w)}</div>
 <div class="wxs"><span>🛣 <b>${ar(kms(d))} كم</b> · نحو ${esc(d.dr)} سواقة</span><span>🌡 <b>${esc(d.wx[1][1].replace(' درجة','°'))}</b></span><span>💨 <b>${esc(d.wx[2][1])}</b> ${esc(d.wx[2][2])}</span><span>🌧 ${d.wx[3][1]==='لا يوجد'?'بلا مطر':'<b>'+esc(d.wx[3][2])+'</b>'}</span></div>
 <details class="more"><summary>وش نلبس؟</summary>${wear(d)}</details>
 ${d.ret?`<div class="row" style="margin-top:12px" role="group" aria-label="طريقة العودة"><button data-ret="one" aria-pressed="${retM()==='one'}">طقة واحدة</button><button data-ret="stops" aria-pressed="${retM()!=='one'}">مع توقفات</button></div>`:''}
-<ol class="steps">${its.map(([t,n,s,ds,g,q,k])=>`<li><div class="tm">${esc(t)}${k?`<small class="km">${ar(k)} كم</small>`:''}</div><div><div class="nm">${esc(n)}${s?` <small>· ${esc(s)}</small>`:''}</div>${ds?`<div class="ds">${esc(ds)}</div>`:''}${tags(g)}${mp(q)}</div></li>`).join('')}</ol>
+<ol class="steps">${its.map(([t,n,s,ds,g,q,k])=>`<li><div class="tm">${esc(t)}${k?`<small class="km">${ar(k)} كم</small>`:''}</div><div><div class="nm">${esc(n)}${s?` <small>· ${esc(s)}</small>`:''}</div>${ds?`<div class="ds">${esc(ds)}</div>`:''}${tags(g)}${mp(q)}</div></li>`).join('')}${bedOf(d)!=null?`<li><div class="tm">${m2t(bedOf(d))}</div><div><div class="nm">النوم${sleepH(i)?` <small>· ${sleepH(i)}</small>`:''}</div></div></li>`:''}</ol>
+${lateNote(d).map(w=>`<p class="warn">${esc(w)}</p>`).join('')}
 ${d.ex.length?`<details class="more"><summary>اقتراحات إضافية (${ar(d.ex.length)})</summary><ol class="steps">${d.ex.map(([n,ds,g,q])=>`<li><div class="tm">+</div><div><div class="nm">${esc(n)}</div><div class="ds">${esc(ds)}</div>${tags(g)}${mp(q)}</div></li>`).join('')}</ol></details>`:''}
 ${carBox(d)}
 ${ttFood(d)}
@@ -511,9 +599,10 @@ const drawDays=()=>{const L=days();if(sel>=L.length)sel=L.length-1;
 chips.innerHTML=L.map((d,i)=>`<button data-i="${i}" aria-pressed="${i===sel}">اليوم ${i+1}<small>${esc(d.c)} ${ar(22+i)}</small><small class="km">${ar(kms(d))} كم</small></button>`).join('');
 dl.innerHTML=day(L[sel],sel);document.querySelectorAll('.pA').forEach(b=>b.setAttribute('aria-pressed',plan==='A'));document.querySelectorAll('.pB').forEach(b=>b.setAttribute('aria-pressed',plan==='B'))};
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=+b.dataset.i;LS.set('hail-day2',sel);drawDays()});
-const pickOpt=e=>{if(e.target.closest('a'))return;const rb=e.target.closest('[data-ret]');if(rb){LS.set('hail-ret',rb.dataset.ret);drawDays();return}const o=e.target.closest('.opt');if(!o)return;slPick[plan+o.dataset.d]=+o.dataset.j;LS.set('hail-sl4',slPick);drawDays()};
-dl.addEventListener('click',pickOpt);dl.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.opt')&&!e.target.closest('a')){e.preventDefault();pickOpt(e)}});
-const setPlan=p=>{plan=p;LS.set('hail-plan2',p);drawDays();drawMap();renderK()};
+const pickOpt=e=>{if(e.target.closest('a'))return;const rb=e.target.closest('[data-ret]');if(rb){LS.set('hail-ret',rb.dataset.ret);drawDays();return}const o=e.target.closest('.opt');if(!o||o.dataset.j==null)return;const di=days()[+o.dataset.d].id;slPick[di]=+o.dataset.j;if(ED[di]){delete ED[di].slx;edSave()}drawEd();LS.set('hail-sl5',slPick);drawDays()};
+dl.addEventListener('click',e=>{const b=e.target.closest('[data-ed]');if(b){edD=+b.dataset.ed;drawEd();show('plan');history.replaceState(null,'','#plan');scrollTo(0,0);return}pickOpt(e)});dl.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.opt')&&!e.target.closest('a')){e.preventDefault();pickOpt(e)}});
+const redraw=()=>{drawDays();drawMap();renderK();drawEd();$('hdr').textContent='الرياض ← '+(END==='hai'?'حائل':'جبة')+' · ٢٢ إلى '+(plan==='A'?'٢٥':'٢٦')+' ديسمبر'};
+const setPlan=p=>{plan=p;LS.set('hail-plan2',p);redraw()};
 document.querySelectorAll('.pA').forEach(b=>b.addEventListener('click',()=>setPlan('A')));
 document.querySelectorAll('.pB').forEach(b=>b.addEventListener('click',()=>setPlan('B')));
 
@@ -524,7 +613,8 @@ const ORDER_A=['ruh','shq','ush','ght','brd','jwa','hai','jub'],ORDER_B=ORDER_A.
 const svg=$('rmap');let cur=LS.get('hail-st','shq');
 const palm=(x,y)=>`<g transform="translate(${x},${y})"><rect x="-1.5" y="-14" width="3" height="14" fill="#8a5a2b"/><path d="M0 -14 q-9 -2 -12 4 M0 -14 q9 -2 12 4 M0 -14 q-6 -7 -11 -6 M0 -14 q6 -7 11 -6" stroke="var(--palm)" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
 const dune=(x,y,w)=>`<path d="M${x} ${y} q${w*.35} -${w*.3} ${w*.6} -4 q${w*.2} ${w*.1} ${w*.4} 4z" fill="#e8a066" opacity=".9"/>`;
-const drawMap=()=>{const ord=plan==='A'?ORDER_A:ORDER_B;
+const ordN=()=>(plan==='A'?ORDER_A:ORDER_B).filter(k=>k!=='jub'||END==='jub');
+const drawMap=()=>{const ord=ordN();
 const pth=ord.filter(k=>k!=='unz').map(k=>P[k].slice(0,2).join(',')).join(' ');
 const deco=[palm(250,300),palm(236,350),palm(128,388),palm(200,180),palm(196,226),palm(206,446),palm(118,120),dune(316,330,80),dune(90,110,70),dune(40,215,60),dune(300,575,60),
 `<g transform="translate(118,196)"><path d="M0 34 l18 -34 l12 18 l14 -28 l20 44z" fill="#8a3a22"/><path d="M18 0 l6 10 l-8 8z" fill="#6e2c1a"/></g>`,
@@ -542,7 +632,7 @@ const OFFN=new Set(['qsb|سوق العبيدي والقرية التراثية',
 const goF=()=>{FS.c=cur;FS.sec=FS.gs='r';FS.sort='c';FS.dir='all';FS.t='all';LS.set('hail-food',FS);drawFood();show('food');history.replaceState(null,'','#food');scrollTo(0,0)};
 const dirName=a=>['الشمال','الشمال الشرقي','الشرق','الجنوب الشرقي','الجنوب','الجنوب الغربي','الغرب','الشمال الغربي'][Math.round(a/45)%8];
 const drawStop=()=>{const s=SI[cur],d=SD[cur]||['',0,'',[]];const L=days();const di=Math.max(0,L.findIndex(x=>x.ttf.includes(cur)));
-const inP=(plan==='A'?ORDER_A:ORDER_B).includes(cur),hasF=!!FOOD[cur],q=qb(s[2],s[3]);
+const inP=ordN().includes(cur)||L.some(x=>cur==='aqd'&&x.ttf.includes('aqd')&&x.w.includes('عقدة')),hasF=!!FOOD[cur],q=qb(s[2],s[3]);
 $('stp').innerHTML=`<div class="day"><div class="note">${inP?'محطة في رحلتنا':'محطة رسمية، ما نوقف فيها'}</div><h2>${esc(s[1])}</h2>${d[0]?`<div class="where">${esc(d[0])}</div>`:''}${d[2]?`<p class="ds">${esc(d[2])}</p>`:''}
 ${OFF[cur]?`<div class="offbox"><span class="lbl">✓ مسار الشمال في روح السعودية</span><div>${esc(OFF[cur])}</div></div>`:''}
 ${d[3].length?`<h3 style="font-size:17px;margin-top:12px">أبرز الأماكن</h3><ol class="steps">${d[3].map(([n,w,src,q],x)=>`<li><div class="tm">${ar(x+1)}</div><div><div class="nm">${esc(n)}</div><div class="ds">${esc(w)}</div><div class="tags"><span class="tag${isOff(src)?' off':src==='قوقل'?' f':''}">${esc(src)}</span>${!isOff(src)&&OFFN.has(cur+'|'+n)?'<span class="tag off">مسار الشمال</span>':''}</div>${mp(q)}</div></li>`).join('')}</ol>`:''}
@@ -739,13 +829,76 @@ $('food').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 if(d.c){FS.c=d.c;FS.dir='all';FS.t='all'}else if(d.src){FS.sec=d.src==='t'?'tt':(FS.gs||'r');FS.sort='c'}else if(d.o)FS.sort=d.o;else if(d.u)FS.u=d.u;else if(d.s){FS.sec=FS.gs=d.s;FS.sort='c'}else if(d.d)FS.dir=d.d;else if(d.t)FS.t=d.t;else return;LS.set('hail-food',FS);drawFood()});
 drawFood();
 
+// ---- «خطتي» editor ----
+let edD=null;
+const CTY={shq:'شقراء',ush:'أشيقر',ght:'الغاط',zlf:'الزلفي',brd:'بريدة',jwa:'عيون الجواء',unz:'عنيزة',hai:'حائل',aqd:'عقدة',jub:'جبة',qsb:'القصب'};
+const seen=L=>{const h=new Set();return L.filter(x=>x.n&&!h.has(x.n)&&h.add(x.n))};
+const vlink=x=>x[3][0]?`https://www.tiktok.com/@${encodeURIComponent(x[3][0][1])}/video/${x[3][0][0]}`:'';
+// choices come from the guide (Google, TikTok), the cities tab and the route tab
+const CH_={
+eat:c=>seen([...((DX[c]||{s:[]}).s.filter(k=>k[0]==='food').flatMap(k=>k[2]).map(x=>({n:x.n,d:'من صفحة المدينة الرسمية',s:'مسار الشمال',q:x.l||x.n+' '+CTY[c]}))),...((FOOD[c]||{}).r||[]).slice().sort((a,b)=>b[4]-a[4]).map(x=>({n:x[0],d:`${x[3]?ar(x[3])+' من '+ar(x[4])+' مراجعة':''}${x[7]?' · '+x[7]:''}`,s:'قوقل',q:x[6]||x[0]+' '+CTY[c]})),...(TT[c]||[]).filter(x=>/^[RFC]$/.test(x[1])).map(x=>({n:x[0],d:x[1]==='C'?'قهوة':x[1]==='F'?'فطور':'مطعم',s:'تيك توك',q:x[0]+' '+CTY[c]}))]),
+go:c=>seen([...((SD[c]||[])[3]||[]).map(x=>({n:x[0],d:x[1],s:x[2],q:x[3]})),...(DX[c]||{s:[]}).s.filter(k=>k[0]==='see'||k[0]==='xp').flatMap(k=>k[2]).map(x=>({n:x.n,d:[x.d,x.p].filter(Boolean).join(' · '),s:'مسار الشمال',q:x.l||x.n+' '+CTY[c]})),...(TT[c]||[]).filter(x=>x[1]==='P').map(x=>({n:x[0],d:'مكان من تيك توك',s:'تيك توك',q:x[0]+' '+CTY[c]}))]),
+stay:c=>seen([...(DX[c]||{s:[]}).s.filter(k=>k[0]==='stay').flatMap(k=>k[2]).map(x=>({n:x.n,d:'من صفحة المدينة الرسمية',s:'مسار الشمال',q:x.l||x.n+' '+CTY[c]})),...(TT[c]||[]).filter(x=>x[1]==='S'||x[1]==='K').map(x=>({n:x[0],d:(x[1]==='K'?'مخيم':'سكن')+' من تيك توك. السعر من الحساب',s:'تيك توك',q:x[0]+' '+CTY[c]}))])};
+let PK=null;
+const drawPk=()=>{const cs=Object.keys(CTY).filter(c=>CH_[PK.kind](c).length);if(!cs.includes(PK.c))PK.c=cs.includes('hai')?'hai':cs[0];
+const near=PK.near.filter(c=>cs.includes(c)),ord=[...new Set([...near,...cs])];
+$('pkT').textContent=PK.title;$('pkC').innerHTML=ord.map(c=>`<button data-c="${c}" aria-pressed="${c===PK.c}">${CTY[c]}<small>${ar(CH_[PK.kind](c).length)}</small></button>`).join('');
+const q=$('pkQ').value.trim();PK.L=(PK.pre&&!q?PK.pre:[]).concat(CH_[PK.kind](PK.c)).filter(x=>!q||x.n.includes(q));
+$('pkL').innerHTML=PK.L.map((x,i)=>`<button data-i="${i}">${esc(x.n)}<small>${esc([x.s,x.d].filter(Boolean).join(' · '))}</small></button>`).join('')||'<p class="note">ما فيه نتائج.</p>'};
+const openPk=o=>{PK=o;PK.c=o.near[0];$('pkQ').value=$('pkN').value='';drawPk();$('pk').showModal();$('pkL').scrollTop=0};
+$('pkC').addEventListener('click',e=>{const b=e.target.closest('button');if(b){PK.c=b.dataset.c;PK.pre=null;drawPk()}});
+$('pkQ').addEventListener('input',drawPk);
+$('pkL').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const x=PK.L[+b.dataset.i];$('pk').close();PK.done(x)}});
+$('pkA').addEventListener('click',()=>{const n=$('pkN').value.trim();if(!n)return;$('pk').close();PK.done({n,d:'',s:'',q:n+' '+CTY[PK.c]})});
+$('pkX').addEventListener('click',()=>$('pk').close());$('pk').addEventListener('click',e=>{if(e.target===$('pk'))$('pk').close()});
+// which town the trip is in at item k: the last town named up to there
+const cityAt=(i,k)=>{const R=rawDays();let c='shq';const scan=t=>{let at=-1;for(const [q,n] of Object.entries(CTY)){const p=t.replace(/الانطلاق من [^ ]+/,'').lastIndexOf(n);if(p>at){at=p;c=q}}};
+for(let a=0;a<=i;a++)R[a].it.forEach((x,j)=>{if(a<i||j<=k)scan(x[1]+' '+(x[6]?'':x[5]))});return c};
+const slName=d=>{const e=eg(d.id);if(e.slx)return e.slx.n;const T=ttStay(d),c=slPick[d.id]??d.sl.findIndex(x=>x[5]);return c<d.sl.length?(d.sl[c]||d.sl[0])[1]:(T[c-d.sl.length]||['',''])[1]};
+const planTxt=d=>[`${d.h} · ${ar(kms(d))} كم`,d.w,...d.it.map(x=>`${x[0]} ${x[1]}${x[6]?` (${ar(x[6])} كم)`:''}`),...(bedOf(d)!=null?[`المبيت: ${slName(d)}`,`النوم: ${m2t(bedOf(d))}`]:[])].join('\n');
+function drawEd(){const R=rawDays(),L=days();if(edD==null)edD=sel;edD=Math.max(0,Math.min(edD,R.length-1));const d=R[edD],e=eg(d.id),v=L[edD],hb=(t,o,k)=>`<div class="set"><b>${t}</b><div class="seg" style="margin:0" role="group" aria-label="${t}">${o.map(([a,n,on])=>`<button data-${k}="${a}" aria-pressed="${on}">${n}</button>`).join('')}</div></div>`;
+$('edTop').innerHTML=`<h3>إعدادات الرحلة</h3>${hb('نهاية الرحلة',[['A','الجمعة',plan==='A'],['B','السبت',plan==='B']],'pl')}${hb('آخر نقطة',[['jub','جبة',END==='jub'],['hai','حائل',END==='hai']],'en')}
+<p class="note" style="margin:8px 0 0">مجموع الرحلة ${ar(L.reduce((t,x)=>t+kms(x),0))} كم، وأطول يوم ${ar(Math.max(...L.map(kms)))} كم.</p>
+<div class="row" style="margin-top:8px"><button data-cp="all">انسخ الرحلة كاملة</button>${Object.keys(ED).length?'<button data-rs="all">رجّع كل شيء</button>':''}</div>`;
+$('edDays').innerHTML=R.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===edD}">اليوم ${i+1}<small>${esc(x.c)} ${ar(22+i)}</small></button>`).join('');
+const f=v.it.find(x=>x.k!=null&&x.min!=null&&!x.fix),rows=v.it.map(x=>({x})).concat(d.it.map((x,k)=>({x,k})).filter(o=>(e.it[o.k]||{}).off).map(o=>({x:Object.assign(o.x.slice(),{k:o.k}),off:1})));
+const lastK=d.it.length-1;
+$('edBox').innerHTML=`<div class="day"><h2>${esc(d.h)}</h2><div class="where">${ar(kms(v))} كم</div>
+${lateNote(v).map(w=>`<p class="warn">${esc(w)}</p>`).join('')}
+${f?`<div class="er" style="border:0"><div><input type="time" id="edStart" aria-label="بداية اليوم" value="${m2i(f.min)}"></div><div><div class="nm">بداية اليوم</div><div class="ds">«${esc(f[1])}». إذا غيّرته يتحرك باقي اليوم معه، إلا الثابت.</div></div></div>`:''}
+${rows.map(({x,off})=>{const id=x.add!=null?'a'+x.add:x.k,o=e.it[x.k]||{};
+return `<div class="er${off?' off':''}"><div>${off?'<span class="lk">مشيول</span>':x.fix?`<span class="lk">🔒 ${esc(x[0])}</span>`:x.min==null?`<span class="lk">${esc(x[0])}</span>`:`<input type="time" data-tm="${id}" aria-label="وقت ${esc(x[1])}" value="${m2i(x.min)}">`}</div><div><div class="nm">${esc(x[1])}</div>${x[6]&&!off?`<small class="km">${ar(x[6])} كم</small>`:''}
+<div class="row">${off?`<button class="x" data-on="${x.k}">رجّعه</button>`:x.add!=null?`<button class="x" data-del="${x.add}">حذف</button>`:x.fix?'':`${x.meal?`<button class="x" data-eat="${x.k}">${o.p?'غيّر المطعم':'اختر المطعم'}</button>${o.p?`<button class="x" data-uneat="${x.k}">رجّع الأصلي</button>`:''}`:''}${x.k!==lastK||!x[6]?`<button class="x" data-off="${x.k}">شيله</button>`:''}`}</div></div></div>`}).join('')}
+${bedOf(d)!=null?`<div class="er"><div><input type="time" id="edBed" aria-label="وقت النوم" value="${m2i(bedOf(d))}"></div><div><div class="nm">وقت النوم</div><div class="ds">${sleepH(edD)}</div></div></div>
+<div class="er"><div><span class="lk">المبيت</span></div><div><div class="nm">${esc(slName(d))}</div><div class="row"><button class="x" data-stay="1">غيّر المبيت</button></div></div></div>`:''}
+<div class="row" style="margin-top:12px"><button data-go="1">+ أضف محطة</button><button data-cp="day">انسخ اليوم</button>${ED[d.id]?'<button data-rs="day">رجّع اليوم الأصلي</button>':''}</div><div class="note" id="edS" role="status"></div></div>`}
+const edDone=()=>{edSave();redraw()};
+$('edTop').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset;
+if(t.pl)setPlan(t.pl);else if(t.en){END=t.en;LS.set('hail-end',END);redraw()}
+else if(t.rs){if(b.dataset.sure){for(const k in ED)delete ED[k];for(const k in slPick)delete slPick[k];LS.set('hail-sl5',slPick);edDone()}else{b.dataset.sure=1;b.textContent='متأكد؟ اضغط مرة ثانية'}}
+else if(t.cp)copyT(days().map(planTxt).join('\n\n'),b)});
+const copyT=async(t,b)=>{let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(_){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}const o=b.textContent;b.textContent=ok?'انسخ ✓':'ما قدرت أنسخ';setTimeout(()=>{b.textContent=o},1600)};
+$('edDays').addEventListener('click',e=>{const b=e.target.closest('button');if(b){edD=+b.dataset.i;drawEd()}});
+$('edBox').addEventListener('change',e=>{const el=e.target,v=i2m(el.value);if(v==null){drawEd();return}const d=rawDays()[edD],w=ew(d.id);
+if(el.id==='edBed')w.bed=v;
+else if(el.id==='edStart'){const f=days()[edD].it.find(x=>x.k!=null&&x.min!=null&&!x.fix);const dt=v-f.min;w.sh+=dt;for(const k in w.it)if(w.it[k].t!=null)w.it[k].t=Math.max(0,Math.min(1439,w.it[k].t+dt))}
+else if(el.dataset.tm){const id=el.dataset.tm;if(id[0]==='a')w.add[+id.slice(1)].t=v;else(w.it[id]=w.it[id]||{}).t=v}else return;edDone()});
+$('edBox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset,i=edD,d=rawDays()[i],W=()=>ew(d.id),I=k=>{const w=W();return w.it[k]=w.it[k]||{}},near=c=>[...new Set([c,...d.ttf])];
+if(t.eat!=null)openPk({kind:'eat',title:mealOf(d.it[t.eat][1])+': اختر من الدليل',near:near(cityAt(i,+t.eat)),done:x=>{I(t.eat).p=x;edDone()}});
+else if(t.uneat!=null){delete I(t.uneat).p;edDone()}else if(t.off!=null){I(t.off).off=1;edDone()}else if(t.on!=null){delete I(t.on).off;edDone()}
+else if(t.del!=null){W().add.splice(+t.del,1);edDone()}
+else if(t.stay){const T=ttStay(d);openPk({kind:'stay',title:'المبيت: اختر',near:near((d.ttc||[])[0]||'hai').sort((a,b)=>(d.ttc||[]).includes(b)-(d.ttc||[]).includes(a)),pre:d.sl.map((x,j)=>({n:x[1],d:x[2],s:x[5]?'أنصح به':x[0],j})),done:x=>{const w=W();if(x.j!=null){slPick[d.id]=x.j;LS.set('hail-sl5',slPick);delete w.slx}else w.slx=x;edDone()}})}
+else if(t.go)openPk({kind:'go',title:'أضف محطة لليوم',near:near(d.ttf[d.ttf.length-1]),done:x=>{const L=days()[i].it.filter(y=>y.min!=null&&!y.meal),m=L.length?L[L.length-1].min:960;W().add.push({t:Math.min(1380,m+30),n:x.n,d:x.d,s:x.s,q:x.q});edDone()}});
+else if(t.cp)copyT(planTxt(days()[i]),b);
+else if(t.rs){delete ED[d.id];delete slPick[d.id];LS.set('hail-sl5',slPick);edDone()}});
+
 // tabs
 const tabs=[...document.querySelectorAll('#tabs button')],ids=tabs.map(b=>b.dataset.t);
 function show(t){tabs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id===t))}
 tabs.forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.t;show(t);history.replaceState(null,'','#'+t);scrollTo(0,0)}));
 const go=()=>{const h=location.hash.slice(1);if(ids.includes(h))show(h);else if(h==='qibla'){show('route');$('qibla').open=true}};
-drawDays();drawMap();go();addEventListener('hashchange',go);
-addEventListener('claude:export',e=>{e.detail.setRows('#dl',days().flatMap(d=>d.it.map(x=>({'اليوم':d.h,'الوقت':x[0],'المكان':x[1],'التفاصيل':x[3],'الخريطة':x[5]?M(x[5]):''}))))});
+redraw();go();addEventListener('hashchange',go);
+addEventListener('claude:export',e=>{e.detail.setRows('#dl',days().flatMap(d=>d.it.map(x=>({'اليوم':d.h,'الوقت':x[0],'المكان':x[1],'التفاصيل':x[3],'الخريطة':x[5]?(/^https:/.test(x[5])?x[5]:M(x[5])):''}))))});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#pName,#eWhat,#eAmt,#cNew').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

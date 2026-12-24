@@ -125,10 +125,10 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 #cmp{display:block;width:min(100%,300px);margin:10px auto;transition:transform .2s}
 .mapwrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
 @media(max-width:760px){.mapwrap{grid-template-columns:minmax(0,1fr)}}
-#rmap{display:block;width:100%;height:auto;background:var(--paper);border-radius:18px;border:6px solid #8a3a22}
-#rmap .st{cursor:pointer}
-#rmap .st:focus{outline:none}
-#rmap .st:focus-visible circle.o{stroke:var(--sky);stroke-width:4}
+#rmap,#hmap{display:block;width:100%;height:auto;background:var(--paper);border-radius:18px;border:6px solid #8a3a22}
+#rmap .st,#hmap .st{cursor:pointer}
+#rmap .st:focus,#hmap .st:focus{outline:none}
+#rmap .st:focus-visible circle.o,#hmap .st:focus-visible circle.o{stroke:var(--sky);stroke-width:4}
 #stp{position:sticky;top:12px}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:8px}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-inline-end:4px}
@@ -149,6 +149,9 @@ footer ul{padding-inline-start:18px;columns:2 260px}
 .er.off .nm{text-decoration:line-through;color:var(--mute)}
 .lk{min-height:44px;display:flex;align-items:center;font-size:14px;color:var(--mute)}
 .set{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;margin-top:8px}
+#mvHail[hidden],#mvRoad[hidden]{display:none}
+.hon{background:color-mix(in srgb,var(--sand) 14%,transparent);border-radius:12px}
+.hx{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin-top:6px}
 small.km{display:block;color:var(--sand);font-weight:600;line-height:1.5}
 #chips [aria-pressed=true] small.km{color:inherit}
 .car{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:14px}
@@ -185,7 +188,13 @@ small.km{display:block;color:var(--sand);font-weight:600;line-height:1.5}
 </section>
 
 <section id="route">
- <div class="mapwrap">
+ <div class="seg" id="mv" role="group" aria-label="اختر الخريطة"><button data-v="hai" aria-pressed="true">أماكن حائل</button><button data-v="road" aria-pressed="false">الطريق كامل</button></div>
+ <div class="mapwrap" id="mvHail"><div>
+  <svg id="hmap" viewBox="0 0 400 400" role="group" aria-label="خريطة الأماكن السياحية في حائل"></svg>
+  <div class="seg" id="hz" role="group" aria-label="تكبير الخريطة" style="margin-top:10px"><button data-z="all" aria-pressed="true">حائل وما حولها</button><button data-z="city" aria-pressed="false">وسط المدينة</button></div>
+  <p class="note">اضغط أي نقطة ويطلع وصفها أول القائمة، واضغط «حائل» تشوف الأربعة اللي وسط المدينة. الخريطة بمقياس حقيقي، والخطوط طرق فعلية من OpenStreetMap. الدائرة المنقطة موقعها تقريبي.</p>
+ </div><div id="hlist"></div></div>
+ <div class="mapwrap" id="mvRoad" hidden>
   <div>
    <svg id="rmap" viewBox="0 0 400 640" role="group" aria-label="خريطة تفاعلية لمحطات مسار الشمال"></svg>
    <div class="legend"><span><i style="background:var(--sand)"></i>محطة نروح لها</span><span><i style="background:var(--line)"></i>محطة في المسار الرسمي لن نتوقف فيها</span></div>
@@ -540,7 +549,7 @@ dl.innerHTML=day(L[sel],sel);};
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=+b.dataset.i;LS.set('hail-day2',sel);drawDays()});
 const pickOpt=e=>{if(e.target.closest('a'))return;const rb=e.target.closest('[data-ret]');if(rb){LS.set('hail-ret',rb.dataset.ret);drawDays();return}const o=e.target.closest('.opt');if(!o||o.dataset.j==null)return;const di=days()[+o.dataset.d].id;slPick[di]=+o.dataset.j;if(ED[di]){delete ED[di].slx;edSave()}drawEd();LS.set('hail-sl5',slPick);drawDays()};
 dl.addEventListener('click',e=>{const b=e.target.closest('[data-ed]');if(b){edD=+b.dataset.ed;drawEd();show('plan');history.replaceState(null,'','#plan');scrollTo(0,0);return}pickOpt(e)});dl.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.opt')&&!e.target.closest('a')){e.preventDefault();pickOpt(e)}});
-const redraw=()=>{drawDays();drawMap();renderK();drawEd();$('hdr').textContent='الرياض ← حائل'+(END==='jub'?' وجبة':'')+' · ٢٣ إلى ٢٦ ديسمبر'};
+const redraw=()=>{drawDays();drawMap();renderK();drawEd();setMV(hv);$('hdr').textContent='الرياض ← حائل'+(END==='jub'?' وجبة':'')+' · ٢٣ إلى ٢٦ ديسمبر'};
 
 // interactive map
 // schematic positions (like the route poster): x, y, label side
@@ -764,6 +773,46 @@ $('fNote').textContent=isT?'المصدر: صفحات تيك توك العامة 
 $('food').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
 if(d.c){FS.c=d.c;FS.dir='all';FS.t='all'}else if(d.src){FS.sec=d.src==='t'?'tt':(FS.gs||'r');FS.sort='c'}else if(d.o)FS.sort=d.o;else if(d.u)FS.u=d.u;else if(d.s){FS.sec=FS.gs=d.s;FS.sort='c'}else if(d.d)FS.dir=d.d;else if(d.t)FS.t=d.t;else return;LS.set('hail-food',FS);drawFood()});
 drawFood();
+
+// ---- Hail sights map: real coordinates, to scale; roads from OpenStreetMap (OSRM) ----
+// [key, name, lat, lon, km, minutes, note, source, plan match, label side, approximate, downtown]
+const HM=[
+['qsh','قصر القشلة',27.51913,41.69432,0,0,'قصر طيني كبير بُني ١٩٤١م بأبراج وطراز نجدي.','مسار الشمال',/القشلة/,'l',0,1],
+['arf','قلعة عارف (أعيرف)',27.51728,41.70345,3,4,'قلعة على جبل من ١٨٤٠م، وأشهر مطل غروب على حائل.','مسار الشمال',/عارف/,'b',0,1],
+['brz','قصر وسوق برزان',27.5253,41.705,2,4,'القصر التاريخي، والسوق الشعبي حوله.','روح السعودية',/برزان/,'t',0,1],
+['smr','جبل السمراء',27.5228,41.7356,8,12,'مطل غروب، وفوقه مطعم وكافيه. دخول السيارة نحو ٢٥ ريالاً حسب تيك توك.','روح السعودية',/السمراء/,'t',0,1],
+['ajp','أجا بارك',27.566,41.6792,8,10,'يفتح من العصر حتى ٢ بعد منتصف الليل.','إكس',/أجا بارك/,'r',0,0],
+['msh','منتزه مشار',27.5766,41.6287,13,16,'جلسات وخيام بين الجبال. مسفلت ثم طرق ترابية قصيرة.','مسار الشمال',/مشار/,'t',0,0],
+['aqd','قرية عقدة',27.51723,41.6047,10,14,'نخيل وعيون بين جبال أجا.','صحيفة المدينة',/عقدة/,'b',0,0],
+['sad','سد عقدة',27.5323,41.5958,13,17,'السد القديم فوق القرية.','خرائط OpenStreetMap',null,'l',0,0],
+['jaw','نخيل جو',27.55,41.55,59,76,'نخيل بين جبال شاهقة. قريب على الخريطة لكن الطريق يلف حول الجبل.','مسار الشمال',/نخيل جو|جو$/,'t',1,0],
+['twr','توارن',27.6587,41.4505,48,54,'وادي حاتم الطائي بين الجبال. ارجعوا قبل الليل.','تيك توك',/توارن/,'r',1,0]];
+const HMX=[['مطل حاتم الطائي','مطل حاتم الطائي حائل'],['ممشى أجا','ممشى أجا حائل'],['كافيهات شارع البحتري','شارع البحتري حائل']];
+const HR={"arf":[[6942,5198],[6948,5199],[6947,5212],[6958,5211],[6956,5195],[6957,5181],[6966,5161],[6972,5142],[6975,5124],[6982,5108],[6976,5129],[6976,5138],[7017,5138],[7019,5141],[7018,5142],[7018,5169],[7022,5169],[7023,5172],[7032,5169]],"brz":[[6942,5198],[6948,5199],[6947,5212],[6961,5210],[6970,5242],[6979,5265],[6979,5274],[7004,5279],[7013,5277],[7038,5275],[7041,5272],[7041,5257],[7051,5257],[7051,5253]],"smr":[[6942,5198],[6948,5199],[6947,5212],[6958,5211],[6956,5195],[6957,5181],[6966,5161],[6972,5142],[6975,5124],[6982,5108],[6976,5129],[6975,5136],[6976,5138],[7016,5138],[7019,5141],[7027,5143],[7065,5152],[7087,5159],[7131,5168],[7137,5166],[7141,5166],[7143,5170],[7144,5184],[7147,5192],[7163,5206],[7168,5210],[7174,5211],[7175,5215],[7191,5232],[7200,5274],[7205,5286],[7209,5290],[7227,5300],[7250,5305],[7271,5306],[7284,5316],[7293,5311],[7322,5333],[7333,5336],[7361,5303],[7376,5280],[7390,5265],[7398,5253],[7404,5239]],"ajp":[[6942,5198],[6948,5199],[6947,5212],[6961,5210],[6980,5269],[6961,5334],[6947,5366],[6946,5374],[6961,5404],[6966,5407],[6966,5415],[7010,5508],[7017,5534],[7019,5566],[7022,5569],[7027,5570],[7030,5568],[7033,5562],[7032,5557],[7025,5555],[6924,5557],[6907,5559],[6906,5562],[6908,5572],[6892,5575],[6879,5582],[6856,5602],[6851,5602],[6834,5598],[6811,5602],[6802,5605],[6784,5617],[6773,5619],[6789,5661]],"msh":[[6942,5198],[6948,5199],[6947,5212],[6961,5210],[6980,5269],[6961,5334],[6947,5366],[6946,5374],[6961,5404],[6966,5407],[6966,5415],[7005,5497],[6980,5503],[6941,5518],[6899,5521],[6847,5527],[6769,5541],[6753,5547],[6725,5586],[6716,5602],[6711,5615],[6709,5640],[6711,5715],[6714,5720],[6712,5724],[6704,5722],[6665,5728],[6460,5763],[6424,5762],[6318,5750],[6302,5752],[6292,5757],[6284,5764]],"aqd":[[6942,5198],[6934,5197],[6936,5181],[6928,5180],[6928,5163],[6901,5160],[6902,5155],[6885,5152],[6853,5139],[6813,5130],[6792,5123],[6744,5110],[6725,5114],[6705,5126],[6662,5131],[6662,5129],[6631,5130],[6632,5118],[6630,5118],[6583,5174],[6534,5161],[6392,5142],[6361,5140],[6357,5142],[6347,5138],[6335,5137],[6282,5147],[6248,5149],[6229,5165],[6203,5166],[6198,5168],[6179,5192],[6168,5195],[6143,5193],[6123,5181],[6105,5182],[6091,5179],[6062,5161],[6046,5161]],"sad":[[6942,5198],[6934,5197],[6936,5181],[6928,5180],[6928,5163],[6901,5160],[6902,5155],[6885,5152],[6853,5139],[6813,5130],[6792,5123],[6744,5110],[6725,5114],[6705,5126],[6662,5131],[6662,5129],[6631,5130],[6632,5118],[6630,5118],[6583,5174],[6534,5161],[6392,5142],[6361,5140],[6357,5142],[6347,5138],[6335,5137],[6282,5147],[6248,5149],[6229,5165],[6203,5166],[6198,5168],[6179,5192],[6168,5195],[6143,5193],[6123,5181],[6105,5182],[6091,5179],[6078,5170],[6059,5161],[6038,5162],[5990,5160],[5949,5172],[5944,5239],[5956,5295],[5956,5307]],"jaw":[[6942,5198],[6948,5199],[6947,5212],[6961,5210],[6980,5269],[6961,5334],[6947,5366],[6946,5374],[6961,5404],[6966,5407],[6966,5415],[7005,5497],[6980,5503],[6939,5518],[6860,5525],[6760,5543],[6748,5552],[6728,5580],[6716,5602],[6710,5620],[6709,5640],[6710,5702],[6711,5715],[6714,5720],[6711,5727],[6712,5852],[6714,5878],[6717,5897],[6726,5922],[6752,5972],[6757,5977],[6756,5980],[6765,6006],[6770,6025],[6771,6048],[6769,6074],[6766,6089],[6723,6219],[6701,6261],[6663,6308],[6645,6324],[6596,6358],[6577,6377],[6574,6385],[6571,6386],[6561,6401],[6433,6615],[6260,6856],[6232,6920],[6221,6939],[6212,6949],[6194,6962],[6042,7057],[6005,7074],[5900,7118],[5864,7129],[5592,7186],[5309,7268],[5282,7279],[5266,7287],[5143,7364],[5142,7363],[5176,7341],[5075,7173],[5063,7147],[5056,7113],[5031,6927],[5021,6899],[5004,6877],[4993,6867],[4977,6858],[4829,6795],[4937,6574],[4950,6539],[4954,6503],[4950,6472],[4944,6453],[4927,6415],[4906,6386],[4903,6377],[4903,6369],[4963,6204],[4996,6138],[5014,6115],[5020,6103],[5022,6085],[5012,6059],[5011,6041],[5018,6017],[5055,5928],[5057,5920],[5056,5907],[5057,5899],[5063,5889],[5081,5873],[5085,5868],[5087,5859],[5086,5846],[5090,5836],[5116,5814],[5122,5806],[5126,5797],[5130,5778],[5135,5771],[5148,5764],[5213,5743],[5224,5735],[5230,5729],[5245,5726],[5269,5726],[5275,5725],[5292,5713],[5291,5706],[5318,5661],[5323,5654],[5343,5639],[5364,5611],[5366,5602],[5362,5595]],"twr":[[6942,5198],[6948,5199],[6947,5212],[6961,5210],[6980,5269],[6961,5334],[6947,5366],[6946,5374],[6961,5404],[6966,5407],[6966,5415],[7005,5497],[6980,5503],[6939,5518],[6860,5525],[6760,5543],[6748,5552],[6728,5580],[6716,5602],[6710,5620],[6709,5640],[6710,5702],[6711,5715],[6714,5720],[6711,5727],[6712,5852],[6714,5878],[6717,5897],[6726,5922],[6752,5972],[6757,5977],[6756,5980],[6765,6006],[6770,6025],[6771,6048],[6769,6074],[6764,6096],[6730,6202],[6715,6236],[6694,6271],[6663,6308],[6645,6324],[6596,6358],[6577,6377],[6574,6385],[6571,6386],[6561,6401],[6433,6615],[6260,6856],[6232,6920],[6221,6939],[6212,6949],[6194,6962],[6052,7051],[6005,7074],[5914,7113],[5876,7126],[5592,7186],[5309,7268],[5282,7279],[5266,7287],[5143,7364],[5142,7363],[5176,7341],[5075,7173],[5063,7147],[5056,7113],[5031,6927],[5023,6904],[5008,6881],[4993,6867],[4977,6858],[4750,6760],[4546,6651],[4546,6631],[4540,6575],[4514,6572],[4511,6588]]};
+let hv=LS.get('hail-mv','hai'),hz='all',hc='';
+const HB_={all:[41.385,27.43,41.775,27.745],city:[41.668,27.497,41.746,27.546]};
+const drawHM=()=>{const [x0,y0,x1,y1]=HB_[hz],k=400/(x1-x0),ky=k/Math.cos(27.55*Math.PI/180),X=v=>(v-x0)*k,Y=v=>(y1-v)*ky,H=Math.round((y1-y0)*ky),city=hz==='city';
+const km=ky/111,step=city?1:10;
+const L=HM.filter(h=>city?h[11]:!h[11]),road=Object.values(HR).map(g=>`<polyline points="${g.map(c=>X(41+c[0]/1e4).toFixed(1)+','+Y(27+c[1]/1e4).toFixed(1)).join(' ')}"/>`).join('');
+const pin=(key,n,x,y,sd,ap)=>{const on=key===hc,tx=sd==='l'?x-15:sd==='r'?x+15:x,ty=sd==='t'?y-16:sd==='b'?y+28:y+5,an=sd==='l'?'start':sd==='r'?'end':'middle';
+return `<g class="st" data-h="${key}" tabindex="0" role="button" aria-label="${esc(n)}" aria-pressed="${on}"><circle cx="${x}" cy="${y}" r="20" fill="transparent"/><circle class="o" cx="${x}" cy="${y}" r="${key==='hail'?12:9}" fill="${on?'var(--ink)':'var(--sand)'}" stroke="${ap?'var(--ink)':'var(--card)'}" stroke-width="2.5"${ap?' stroke-dasharray="3 3"':''}/><text x="${tx}" y="${ty}" text-anchor="${an}" font-size="15" font-weight="700" fill="var(--ink)" stroke="var(--card)" stroke-width="4" paint-order="stroke" style="font-family:'Readex Pro',sans-serif" direction="rtl">${esc(n)}</text></g>`};
+const mt=city?'':[[41.47,27.50],[41.52,27.475],[41.55,27.505],[41.50,27.545],[41.545,27.60],[41.585,27.58],[41.50,27.60]].map(([a,b])=>`<path d="M${X(a)-16} ${Y(b)+10} l13 -22 l7 10 l6 -8 l12 20z" fill="#c98a6b" opacity=".45"/>`).join('')+`<text x="${X(41.60)}" y="${Y(27.468)}" text-anchor="middle" font-size="14" fill="var(--mute)" style="font-family:'Readex Pro',sans-serif">جبال أجا</text>`;
+$('hmap').setAttribute('viewBox',`0 0 400 ${H}`);
+$('hmap').innerHTML=`${mt}<g fill="none" stroke="#b98a5e" stroke-width="${city?4:2.5}" stroke-linejoin="round" stroke-linecap="round" opacity=".75">${road}</g>
+${L.map(h=>pin(h[0],h[1],+X(h[3]).toFixed(1),+Y(h[2]).toFixed(1),h[9],h[10])).join('')}${city?'':pin('hail','حائل (٤)',+X(41.70).toFixed(1),+Y(27.52).toFixed(1),'r',0)}
+<g transform="translate(14,${H-16})" stroke="var(--mute)" fill="none" stroke-width="2"><path d="M0 -5 V0 H${(km*step).toFixed(1)} V-5"/></g><text x="${(14+km*step/2).toFixed(1)}" y="${H-24}" text-anchor="middle" font-size="13" fill="var(--mute)" direction="rtl">${ar(step)} كم</text>
+<g transform="translate(382,20)" fill="var(--mute)"><path d="M0 -12 l6 14 l-6 -4 l-6 4z"/><text y="18" text-anchor="middle" font-size="12">ش</text></g>`;
+document.querySelectorAll('#hz button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===hz));
+const D=days(),card=h=>{const i=h[8]?D.findIndex(d=>d.it.some(x=>h[8].test(x[1]))):-1,g=`https://www.google.com/maps/dir/?api=1&destination=${h[2]},${h[3]}`;
+return `<li id="hc-${h[0]}"${h[0]===hc?' class="hon"':''}><div class="tm">${h[4]?ar(h[4])+' كم':'الوسط'}${h[5]?`<small class="km">${ar(h[5])} د</small>`:''}</div><div><div class="nm">${esc(h[1])}</div><div class="ds">${esc(h[6])}${h[10]?' موقعه هنا تقريبي.':''}</div><div class="tags">${i>=0?`<span class="tag f">في خطتكم: ${esc(D[i].c)}</span>`:''}<span class="tag${isOff(h[7])?' off':''}">${esc(h[7])}</span></div><a class="map" href="${h[10]?M(h[1]+' حائل'):g}" target="_blank" rel="noopener">${h[10]?'افتحه في قوقل ماب':'ودّني له'}</a></div></li>`};
+const S=HM.slice().sort((a,b)=>(b[0]===hc)-(a[0]===hc));
+$('hlist').innerHTML=`<div class="day"><h2>أماكن حائل</h2><p class="note" style="margin:0">المسافة والوقت بالسيارة من قصر القشلة، بلا زحمة.</p><ol class="steps">${S.map(card).join('')}</ol>
+<h3 style="font-size:16px;margin-top:12px">ما لقيت موقعها بالضبط</h3><p class="note" style="margin:0">ما حطيتها على الخريطة. الرابط يبحث عنها في قوقل ماب.</p>${HMX.map(([n,q])=>`<div class="hx"><b>${esc(n)}</b>${mp(q)}</div>`).join('')}</div>`};
+const setMV=v=>{hv=v;LS.set('hail-mv',v);$('mvRoad').hidden=v!=='road';$('mvHail').hidden=v!=='hai';document.querySelectorAll('#mv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(v==='hai')drawHM()};
+const pickH=e=>{const g=e.target.closest('[data-h]');if(!g)return;const k=g.dataset.h;if(k==='hail'){hz='city';hc=''}else hc=k;drawHM()};
+$('hmap').addEventListener('click',pickH);$('hmap').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickH(e)}});
+$('mv').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMV(b.dataset.v)});
+$('hz').addEventListener('click',e=>{const b=e.target.closest('button');if(b){hz=b.dataset.z;hc='';drawHM()}});
 
 // ---- «خطتي» editor ----
 let edD=null;

@@ -125,10 +125,10 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 #cmp{display:block;width:min(100%,300px);margin:10px auto;transition:transform .2s}
 .mapwrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
 @media(max-width:760px){.mapwrap{grid-template-columns:minmax(0,1fr)}}
-#rmap,#hmap{display:block;width:100%;height:auto;background:var(--paper);border-radius:18px;border:6px solid #8a3a22}
-#rmap .st,#hmap .st{cursor:pointer}
-#rmap .st:focus,#hmap .st:focus{outline:none}
-#rmap .st:focus-visible circle.o,#hmap .st:focus-visible circle.o{stroke:var(--sky);stroke-width:4}
+#rmap,#hmap,#tmap{display:block;width:100%;height:auto;background:var(--paper);border-radius:18px;border:6px solid #8a3a22}
+#rmap .st,#hmap .st,#tmap .st{cursor:pointer}
+#rmap .st:focus,#hmap .st:focus,#tmap .st:focus{outline:none}
+#rmap .st:focus-visible circle.o,#hmap .st:focus-visible circle.o,#tmap .st:focus-visible circle.o{stroke:var(--sky);stroke-width:4}
 #stp{position:sticky;top:12px}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:8px}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-inline-end:4px}
@@ -149,7 +149,7 @@ footer ul{padding-inline-start:18px;columns:2 260px}
 .er.off .nm{text-decoration:line-through;color:var(--mute)}
 .lk{min-height:44px;display:flex;align-items:center;font-size:14px;color:var(--mute)}
 .set{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;margin-top:8px}
-#mvHail[hidden],#mvRoad[hidden]{display:none}
+#mvHail[hidden],#mvTT[hidden],#mvRoad[hidden]{display:none}
 .hon{background:color-mix(in srgb,var(--sand) 14%,transparent);border-radius:12px}
 .hx{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin-top:6px}
 small.km{display:block;color:var(--sand);font-weight:600;line-height:1.5}
@@ -188,12 +188,18 @@ small.km{display:block;color:var(--sand);font-weight:600;line-height:1.5}
 </section>
 
 <section id="route">
- <div class="seg" id="mv" role="group" aria-label="اختر الخريطة"><button data-v="hai" aria-pressed="true">أماكن حائل</button><button data-v="road" aria-pressed="false">الطريق كامل</button></div>
+ <div class="seg" id="mv" role="group" aria-label="اختر الخريطة"><button data-v="hai" aria-pressed="true">أماكن حائل</button><button data-v="tt" aria-pressed="false">تيك توك</button><button data-v="road" aria-pressed="false">الطريق كامل</button></div>
  <div class="mapwrap" id="mvHail"><div>
   <svg id="hmap" viewBox="0 0 400 400" role="group" aria-label="خريطة الأماكن السياحية في حائل"></svg>
   <div class="seg" id="hz" role="group" aria-label="تكبير الخريطة" style="margin-top:10px"><button data-z="all" aria-pressed="true">حائل وما حولها</button><button data-z="city" aria-pressed="false">وسط المدينة</button></div>
   <p class="note">اضغط أي نقطة ويطلع وصفها أول القائمة، واضغط «حائل» تشوف الأربعة اللي وسط المدينة. الخريطة بمقياس حقيقي، والخطوط طرق فعلية من OpenStreetMap. الدائرة المنقطة موقعها تقريبي.</p>
  </div><div id="hlist"></div></div>
+ <div class="mapwrap" id="mvTT" hidden><div>
+  <div class="chips" id="tKind" aria-label="نوع المكان"></div>
+  <svg id="tmap" viewBox="0 0 400 361" role="group" aria-label="خريطة أماكن تيك توك في حائل"></svg>
+  <p class="note">الرقم عدد الأماكن في الحي. اضغط الفقاعة وتطلع أماكنها وفيديوهاتها.</p>
+  <h3 style="font-size:16px;margin:10px 0 6px">برا الخريطة</h3><div class="chips" id="tArea" aria-label="أماكن خارج الخريطة"></div>
+ </div><div id="tlist"></div></div>
  <div class="mapwrap" id="mvRoad" hidden>
   <div>
    <svg id="rmap" viewBox="0 0 400 640" role="group" aria-label="خريطة تفاعلية لمحطات مسار الشمال"></svg>
@@ -808,11 +814,44 @@ return `<li id="hc-${h[0]}"${h[0]===hc?' class="hon"':''}><div class="tm">${h[4]
 const S=HM.slice().sort((a,b)=>(b[0]===hc)-(a[0]===hc));
 $('hlist').innerHTML=`<div class="day"><h2>أماكن حائل</h2><p class="note" style="margin:0">المسافة والوقت بالسيارة من قصر القشلة، بلا زحمة.</p><ol class="steps">${S.map(card).join('')}</ol>
 <h3 style="font-size:16px;margin-top:12px">ما لقيت موقعها بالضبط</h3><p class="note" style="margin:0">ما حطيتها على الخريطة. الرابط يبحث عنها في قوقل ماب.</p>${HMX.map(([n,q])=>`<div class="hx"><b>${esc(n)}</b>${mp(q)}</div>`).join('')}</div>`};
-const setMV=v=>{hv=v;LS.set('hail-mv',v);$('mvRoad').hidden=v!=='road';$('mvHail').hidden=v!=='hai';document.querySelectorAll('#mv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(v==='hai')drawHM()};
+const setMV=v=>{hv=v;LS.set('hail-mv',v);$('mvRoad').hidden=v!=='road';$('mvHail').hidden=v!=='hai';$('mvTT').hidden=v!=='tt';document.querySelectorAll('#mv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(v==='hai')drawHM();if(v==='tt')drawTM()};
 const pickH=e=>{const g=e.target.closest('[data-h]');if(!g)return;const k=g.dataset.h;if(k==='hail'){hz='city';hc=''}else hc=k;drawHM()};
 $('hmap').addEventListener('click',pickH);$('hmap').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickH(e)}});
 $('mv').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMV(b.dataset.v)});
 $('hz').addEventListener('click',e=>{const b=e.target.closest('button');if(b){hz=b.dataset.z;hc='';drawHM()}});
+
+// ---- TikTok places on a map: grouped by the neighbourhood named in the video; centres from OpenStreetMap ----
+// [key, name, lat, lon, label side, off the drawn map, note, test on the place name]
+const TA=[
+['aqd','عقدة',27.5172,41.6047,'b',0,'بين جبال أجا',null],
+['nqr','النقرة',27.4736,41.6651,'b',0,'',/ليالي الأعظمية|FACE2FACE|ريتش لوبي/],
+['mrk','المركزية',27.5209,41.6986,'t',0,'وسط المدينة',/tp\.cafe1|Burgernook/],
+['mtz','المنتزه الغربي',27.5498,41.6759,'l',0,'',/شاورما سافانا|القلعة القديمة/],
+['jam','الجامعيين',27.4918,41.6893,'r',0,'',/فيولات|بانق BANG/],
+['aja','حي أجا',27.5685,41.6935,'t',0,'',/^Z caf/],
+['wsy','الوسيطاء',27.5122,41.6716,'t',0,'',/^مطعم تراتوريا/],
+['fjr','الفجر',27.5054,41.652,'b',0,'',/تراتوريا \(فود/],
+['mml','المملكة',27.5455,41.7342,'t',0,'',/نابوليتي/],
+['swf','السويفلة',27.5761,41.7498,'t',0,'',/مخيم أثل/],
+['shf','الشفاء',27.4607,41.6258,'t',0,'',/حبة نثري/],
+['twr','توارن',27.6587,41.4505,'t',1,'نحو ٤٨ كم من وسط حائل، والمخيم مذكور باسم توارن',/توارن/],
+['mil','شمال المدينة',27.653,41.724,'t',1,'على طريق الشمال، قرب محطة القطار',/ميلينيوم|ملينيوم/],
+['qad','القاعد',27.846,41.725,'t',1,'بلدة شمال حائل، ٣٦ كم على خط مستقيم والطريق أطول',/منتجع أوراق/]];
+const TPL=[...(TT.aqd||[]).map(x=>[x[0]==='الأدهم'?'':'aqd',x,'عقدة']),...(TT.hai||[]).map(x=>[(TA.find(a=>a[7]&&a[7].test(x[0]))||[''])[0],x,'حائل'])];
+const TKD=[['all','الكل'],['R','مطاعم'],['C','قهوة'],['F','فطور'],['S','سكن'],['K','مخيمات'],['P','أماكن']];
+let ta='aqd',tk='all';
+const drawTM=()=>{const [x0,y0,x1,y1]=[41.583,27.440,41.773,27.592],k=400/(x1-x0),ky=k/Math.cos(27.55*Math.PI/180),X=v=>+((v-x0)*k).toFixed(1),Y=v=>+((y1-v)*ky).toFixed(1),H=Math.round((y1-y0)*ky);
+const PL=TPL.filter(o=>tk==='all'||o[1][1]===tk),N={};PL.forEach(o=>N[o[0]]=(N[o[0]]||0)+1);
+$('tmap').setAttribute('viewBox',`0 0 400 ${H}`);
+$('tmap').innerHTML=`<g fill="none" stroke="#b98a5e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity=".55">${Object.values(HR).map(g=>`<polyline points="${g.map(c=>X(41+c[0]/1e4)+','+Y(27+c[1]/1e4)).join(' ')}"/>`).join('')}</g>`+TA.filter(a=>!a[5]&&N[a[0]]).map(a=>{const x=X(a[3]),y=Y(a[2]),on=a[0]===ta,rr=N[a[0]]>9?17:14,sd=a[4],tx=sd==='l'?x-rr-5:sd==='r'?x+rr+5:x,ty=sd==='t'?y-rr-6:sd==='b'?y+rr+17:y+5;
+return `<g class="st" data-a="${a[0]}" tabindex="0" role="button" aria-label="${a[1]}: ${ar(N[a[0]])}" aria-pressed="${on}"><circle cx="${x}" cy="${y}" r="21" fill="transparent"/><circle class="o" cx="${x}" cy="${y}" r="${rr}" fill="${on?'var(--ink)':'var(--sand)'}" stroke="var(--card)" stroke-width="2.5"/><text class="n" x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="700" fill="${on?'var(--paper)':'#fff'}">${ar(N[a[0]])}</text><text x="${tx}" y="${ty}" text-anchor="${sd==='l'?'start':sd==='r'?'end':'middle'}" font-size="14" font-weight="700" fill="var(--ink)" stroke="var(--card)" stroke-width="4" paint-order="stroke" style="font-family:'Readex Pro',sans-serif" direction="rtl">${a[1]}</text></g>`}).join('')+`<g transform="translate(20,22)" fill="var(--mute)"><path d="M0 -12 l6 14 l-6 -4 l-6 4z"/><text y="18" text-anchor="middle" font-size="12">ش</text></g>`;
+$('tKind').innerHTML=TKD.map(([a,n])=>`<button data-k="${a}" aria-pressed="${a===tk}">${n}<small>${ar(a==='all'?TPL.length:TPL.filter(o=>o[1][1]===a).length)}</small></button>`).join('');
+$('tArea').innerHTML=[['','ما انذكر حيّها'],...TA.filter(a=>a[5]).map(a=>[a[0],a[1]])].filter(a=>N[a[0]]).map(([a,n])=>`<button data-a="${a}" aria-pressed="${a===ta}">${n}<small>${ar(N[a])}</small></button>`).join('');
+const A=TA.find(a=>a[0]===ta),L=PL.filter(o=>o[0]===ta).sort((a,b)=>b[1][3].length-a[1][3].length),kn=Object.fromEntries(TKD);
+$('tlist').innerHTML=`<div class="day"><h2>${A?A[1]:'ما انذكر حيّها'} <small class="note">(${ar(L.length)})</small></h2><p class="note" style="margin:0">${A?(A[6]?A[6]+'. ':'')+'الموقع على مستوى الحي، والزر يبحث عن المكان نفسه في قوقل ماب.':'المقاطع ما ذكرت وين مكانها، فما حطيتها على الخريطة. الزر يبحث عنها بالاسم في قوقل ماب.'}</p>${L.length?`<ol class="steps">${L.map(([,x,c])=>`<li><div class="tm">${{R:'مطعم',C:'قهوة',F:'فطور',S:'سكن',K:'مخيم',P:'مكان'}[x[1]]||'غيره'}</div><div><div class="nm">${esc(x[0])}</div>${x[2]?`<div class="ds">${esc(x[2])}</div>`:''}<div class="row" style="gap:6px;margin-top:6px">${x[3].map(v=>`<a class="map" style="margin:0" href="https://www.tiktok.com/@${encodeURIComponent(v[1])}/video/${esc(v[0])}" target="_blank" rel="noopener">▶ ${esc(v[2]||v[1])}</a>`).join('')}${mp(x[0]+' '+(A&&A[0]!=='aqd'&&!A[5]?A[1]+' ':'')+c)}</div></div></li>`).join('')}</ol>`:'<p class="note">ما فيه من هذا النوع هنا. اضغط فقاعة ثانية.</p>'}</div>`};
+const pickT=e=>{const g=e.target.closest('[data-a]');if(g){ta=g.dataset.a;drawTM()}};
+$('tmap').addEventListener('click',pickT);$('tmap').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickT(e)}});$('tArea').addEventListener('click',pickT);
+$('tKind').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tk=b.dataset.k;const P=TPL.filter(o=>tk==='all'||o[1][1]===tk);if(!P.some(o=>o[0]===ta))ta=(TA.find(a=>P.some(o=>o[0]===a[0]))||[''])[0];drawTM()});
 
 // ---- «خطتي» editor ----
 let edD=null;
